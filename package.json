@@ -1,0 +1,9 @@
+{
+  "name": "royal-bus-simulator-bd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Royal Bus Simulator BD — a Bangladesh bus driving game",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
