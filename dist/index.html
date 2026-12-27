@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Royal Bus Simulator BD — drive the roads of Bangladesh.">
+  <title>Royal Bus Simulator BD</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101611'/%3E%3Cpath d='M14 42V22q0-5 6-5h24q6 0 6 5v20h-4v5h-6v-5H24v5h-6v-5z' fill='%23e5b867'/%3E%3Cpath d='M20 22h24v12H20z' fill='%23364d3c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game.js" defer></script>
+</head>
+<body>
+  <main id="app">
+    <canvas id="world" aria-label="Bangladesh bus driving simulation"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Royal Bus Simulator BD home"><span class="crest">R<span>✦</span></span><span class="brand-name">ROYAL <i>BUS</i><small>SIMULATOR BD</small></span></a>
+      <div class="top-right"><span class="live-indicator"><b></b> BANGLADESH · LIVE ROUTE</span><button class="icon-btn" id="soundBtn" aria-label="Toggle voice" title="Voice settings">◖))</button><button class="icon-btn" id="fullscreenBtn" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div>
+    </header>
+    <section class="screen menu-screen" id="menuScreen">
+      <div class="hero-copy"><div class="eyebrow"><span></span> THE OPEN ROAD IS CALLING</div><h1>Every mile<br>feels like <em>home.</em></h1><p>Take the wheel. Find your rhythm. From the bustle of Dhaka to the Bay of Bengal — Bangladesh is yours to explore.</p><div class="hero-meta"><span>◈ &nbsp;REAL BANGLADESH ROUTES</span><span>◷ &nbsp;DAY & NIGHT DRIVING</span></div></div>
+      <div class="launch-card"><div class="card-heading"><div><span class="section-label">YOUR NEXT JOURNEY</span><h2>Choose your route</h2></div><span class="route-count">05 <small>ROUTES</small></span></div>
+        <div class="route-list" id="routeList"></div>
+        <div class="bus-choice"><div class="bus-thumb"><span>R</span><i></i><b>▥</b></div><div class="bus-info"><small>YOUR COACH</small><strong id="busName">Royal Intercity · AC</strong></div><button id="busChange" class="text-btn">CHANGE <span>↗</span></button></div>
+        <button class="drive-btn" id="driveBtn"><span class="drive-icon">▶</span><span>START DRIVING<small>YOUR ROAD. YOUR RULES.</small></span><b>→</b></button>
+        <div class="keyboard-hint"><span>⌨</span> KEYBOARD & TOUCH CONTROLS SUPPORTED</div>
+      </div>
+      <div class="scroll-cue"><span></span> SCROLL INTO THE JOURNEY</div>
+    </section>
+    <section class="screen game-screen hidden" id="gameScreen">
+      <div class="route-hud"><button class="hud-back" id="backBtn">← <span>EXIT DRIVE</span></button><div class="route-hud-title"><small id="hudRoute">DHAKA — CUMILLA</small><strong id="hudDestination">Comilla bypass</strong></div><div class="weather"><span id="weatherIcon">☀</span><span id="weatherText">29° &nbsp; SUNNY</span></div></div>
+      <div class="objective-toast" id="objective"><span>✦</span> <span id="objectiveText">Welcome aboard, driver. Reach the next checkpoint.</span></div>
+      <div class="game-bottom"><div class="drive-panel"><div class="speedometer"><svg viewBox="0 0 100 60"><path d="M8 51 A42 42 0 0 1 92 51" fill="none" stroke="#3b4239" stroke-width="5" stroke-linecap="round"/><path id="speedArc" d="M8 51 A42 42 0 0 1 92 51" fill="none" stroke="#d9af62" stroke-width="5" stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="132"/><line id="needle" x1="50" y1="51" x2="50" y2="15" stroke="#f4ead4" stroke-width="1.5" stroke-linecap="round" transform="rotate(-130 50 51)"/><circle cx="50" cy="51" r="3" fill="#e1bd79"/></svg><strong id="speed">0</strong><small>KM/H</small></div><div class="panel-divider"></div><div class="gearbox"><span>GEAR</span><strong id="gear">N</strong><button id="gearBtn" aria-label="Shift gear">↟</button></div><div class="panel-divider"></div><div class="trip"><span>TRIP</span><strong id="distance">0.0 <small>KM</small></strong><span class="fuel-label">FUEL <b id="fuel">86%</b></span><div class="fuel-track"><i id="fuelBar"></i></div></div></div>
+      <div class="drive-controls"><button class="control-btn" id="cameraBtn"><span>◉</span><small>CAMERA</small><b id="cameraLabel">COCKPIT</b></button><button class="control-btn" id="hornBtn"><span>♬</span><small>HORN</small><b>HOLD</b></button><button class="control-btn" id="lightsBtn"><span>◐</span><small>LIGHTS</small><b id="lightLabel">OFF</b></button><button class="control-btn" id="voiceToggle"><span>ভা</span><small>VOICE</small><b id="voiceLabel">ON</b></button><button class="pause-btn" id="pauseBtn">Ⅱ <span>PAUSE</span></button></div></div>
+      <div class="caption" id="caption"></div>
+      <div class="touch-controls" id="touchControls"><div class="steer-touch"><button data-key="ArrowLeft">◀</button><button data-key="ArrowRight">▶</button></div><div class="pedals"><button data-key="ArrowDown">BRAKE</button><button data-key="ArrowUp">ACCELERATE</button></div></div>
+      <div class="paused-overlay hidden" id="pauseOverlay"><div class="pause-card"><span class="section-label">TAKE A BREATHER</span><h2>Journey paused</h2><p>The road will be right where you left it.</p><button class="drive-btn" id="resumeBtn"><span class="drive-icon">▶</span><span>BACK TO THE ROAD<small>RESUME JOURNEY</small></span><b>→</b></button><button class="quit-btn" id="quitBtn">END THIS JOURNEY</button></div></div>
+    </section>
+    <footer class="site-footer"><span>ROYAL BUS SIMULATOR BD</span><span>MADE FOR THE LOVE OF THE ROAD <b>✦</b></span></footer>
+  </main>
+</body>
+</html>

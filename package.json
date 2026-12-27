@@ -4,6 +4,7 @@
   "private": true,
   "description": "Royal Bus Simulator BD — a Bangladesh bus driving game",
   "scripts": {
+    "build": "node build.js",
     "start": "node server.js"
   }
 }
